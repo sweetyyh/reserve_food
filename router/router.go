@@ -29,7 +29,9 @@ func SetupRouter() *gin.Engine {
 	{
 		v1 := api.Group("/v1")
 		{
+			v1.GET("/menu", handler.GetMenu)
 			v1.GET("/ping", handler.Ping)
+			v1.POST("/orders", handler.CreateOrder)
 		}
 	}
 

@@ -43,6 +43,7 @@ const tableNumber = ref("布布");
 const orderNote = ref("");
 const orderResult = ref("");
 const loadError = ref("");
+const isSubmitting = ref(false);
 
 const featuredItem = computed(() => menu.value.find((item) => item.featured) || menu.value[0] || null);
 
@@ -124,30 +125,48 @@ function clearCart() {
   cart.value = {};
 }
 
-function submitOrder() {
+async function submitOrder() {
   if (!cartEntries.value.length) {
     orderResult.value = "提交失败：购物车为空。";
     return;
   }
 
-  const orderNumber = `SN${Date.now().toString().slice(-6)}`;
-  orderResult.value = `订单已模拟提交。订单号 ${orderNumber}，配送方式：${fulfillmentSummary.value}，${fulfillmentLabel.value}：${tableNumber.value}，共 ${cartEntries.value.length} 种菜品。`;
+  isSubmitting.value = true;
+  orderResult.value = "";
 
-  console.log("mock order", {
-    orderNumber,
-    orderType: orderType.value,
-    tableNumber: tableNumber.value,
-    orderNote: orderNote.value,
-    items: cartEntries.value.map((item) => ({
-      id: item.id,
-      name: item.name,
-      quantity: item.quantity,
-    })),
-  });
+  try {
+    const response = await fetch("/api/v1/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        orderType: orderType.value,
+        tableNumber: tableNumber.value,
+        orderNote: orderNote.value,
+        items: cartEntries.value.map((item) => ({
+          id: item.id,
+          name: item.name,
+          quantity: item.quantity,
+        })),
+      }),
+    });
 
-  cart.value = {};
-  tableNumber.value = "";
-  orderNote.value = "";
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "下单失败，请稍后重试。");
+    }
+
+    orderResult.value = result.message;
+    cart.value = {};
+    tableNumber.value = orderType.value === "pickup" ? "布布" : "";
+    orderNote.value = "";
+  } catch (error) {
+    orderResult.value = error instanceof Error ? error.message : "下单失败，请稍后重试。";
+  } finally {
+    isSubmitting.value = false;
+  }
 }
 
 function restaurantBackground(index) {
@@ -161,7 +180,7 @@ function restaurantBackground(index) {
 
 onMounted(async () => {
   try {
-    const response = await fetch("/data/menu.json");
+    const response = await fetch("/api/v1/menu");
     if (!response.ok) {
       throw new Error(`load menu failed: ${response.status}`);
     }
@@ -375,9 +394,11 @@ onMounted(async () => {
           </label>
           <label>
             <span>备注</span>
-            <textarea v-model.trim="orderNote" placeholder="少冰、不香菜、尽快出餐"></textarea>
+            <textarea v-model.trim="orderNote" placeholder="不辣椒、不香菜、尽快出餐"></textarea>
           </label>
-          <button class="checkout-btn" type="submit">去结算</button>
+          <button class="checkout-btn" :disabled="isSubmitting" type="submit">
+            {{ isSubmitting ? "提交中..." : "去结算" }}
+          </button>
         </form>
 
         <div v-if="orderResult" class="order-result">{{ orderResult }}</div>
