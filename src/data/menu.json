@@ -1,0 +1,70 @@
+{
+  "menu": [
+    {
+      "id": "m1",
+      "category": "招牌热菜",
+      "name": "黑椒鸡腿饭",
+      "price": 32,
+      "tag": "人气招牌",
+      "featured": true,
+      "rating": "4.9",
+      "icon": "🍛",
+      "description": "现烤鸡腿切块配黑椒酱汁，搭配时蔬和温泉蛋。"
+    },
+    {
+      "id": "m2",
+      "category": "招牌热菜",
+      "name": "菌菇肥牛乌冬",
+      "price": 36,
+      "tag": "暖胃推荐",
+      "featured": false,
+      "rating": "4.8",
+      "icon": "🍜",
+      "description": "肥牛、白玉菇和洋葱现煮，汤底偏清爽。"
+    },
+    {
+      "id": "m3",
+      "category": "轻食小吃",
+      "name": "柚香炸鸡块",
+      "price": 22,
+      "tag": "分享装",
+      "featured": false,
+      "rating": "4.7",
+      "icon": "🍗",
+      "description": "外脆里嫩，配柚子胡椒蛋黄酱。"
+    },
+    {
+      "id": "m4",
+      "category": "轻食小吃",
+      "name": "海盐薯角",
+      "price": 16,
+      "tag": "加购优选",
+      "featured": false,
+      "rating": "4.6",
+      "icon": "🍟",
+      "description": "粗切薯角现炸，撒海盐和迷迭香。"
+    },
+    {
+      "id": "m5",
+      "category": "蔬食系列",
+      "name": "炙烤南瓜温沙拉",
+      "price": 24,
+      "tag": "低负担",
+      "featured": false,
+      "rating": "4.8",
+      "icon": "🥗",
+      "description": "南瓜、羽衣甘蓝、坚果碎与油醋汁组合。"
+    },
+    {
+      "id": "m6",
+      "category": "饮品",
+      "name": "青提气泡冰茶",
+      "price": 18,
+      "tag": "清爽",
+      "featured": false,
+      "rating": "4.7",
+      "icon": "🥤",
+      "description": "青提果香搭配乌龙茶底，微气泡口感。"
+    }
+  ]
+}

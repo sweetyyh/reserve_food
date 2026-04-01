@@ -1,0 +1,37 @@
+{
+  "menu": [
+    {
+      "id": "m1",
+      "category": "招牌热菜",
+      "name": "小炒黄牛肉",
+      "price": 0,
+      "tag": "人气招牌",
+      "featured": true,
+      "rating": "4.9",
+      "icon": "🍛",
+      "description": "现切黄牛肉爆炒。"
+    },
+    {
+      "id": "m2",
+      "category": "招牌热菜",
+      "name": "番茄牛腩",
+      "price": 0,
+      "tag": "人气招牌",
+      "featured": true,
+      "rating": "4.9",
+      "icon": "🍛",
+      "description": "现切牛腩与番茄爆炖。"
+    },
+    {
+      "id": "m3",
+      "category": "主食",
+      "name": "米饭",
+      "price": 0,
+      "tag": "人气招牌",
+      "featured": true,
+      "rating": "4.9",
+      "icon": "🍚",
+      "description": "香喷喷米饭"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#23665;&#37326;&#39135;&#22530; | Vue &#22312;&#32447;&#28857;&#39184;</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div id="app" class="app-shell" v-cloak>
+        <aside class="sidebar">
+            <div class="brand-mark">S</div>
+            <nav class="side-nav">
+                <button class="nav-dot active" type="button" aria-label="&#39318;&#39029;">H</button>
+                <button class="nav-dot" type="button" aria-label="&#33756;&#21333;">M</button>
+                <button class="nav-dot" type="button" aria-label="&#25910;&#34255;">F</button>
+                <button class="nav-dot" type="button" aria-label="&#35746;&#21333;">O</button>
+            </nav>
+            <div class="side-foot">+</div>
+        </aside>
+
+        <main class="main-panel">
+            <section class="content-panel">
+                <header class="topbar">
+                    <label class="search-box" for="search-input">
+                        <span class="search-icon">&#9906;</span>
+                        <input id="search-input" v-model.trim="search" type="search" placeholder="&#25628;&#32034;&#33756;&#21697;&#12289;&#20998;&#31867;&#12289;&#26631;&#31614;">
+                    </label>
+                    <div class="topbar-actions">
+                        <button class="icon-btn" type="button" aria-label="&#36890;&#30693;">N</button>
+                        <button class="avatar-chip" type="button">
+                            <span class="avatar-badge">&#26519;</span>
+                            <span>
+                                <strong>&#27426;&#36814;&#22238;&#26469;</strong>
+                                <small>&#21320;&#39184;&#26102;&#27573;</small>
+                            </span>
+                        </button>
+                    </div>
+                </header>
+
+                <section class="hero-banner">
+                    <div class="hero-copy">
+                        <p class="eyebrow">VUE 3 WEB ORDER</p>
+                        <h1>&#23665;&#37326;&#39135;&#22530;&#22312;&#32447;&#28857;&#39184;</h1>
+                        <p class="hero-text">&#26412;&#22320; JSON &#39537;&#21160;&#30340; Vue &#28857;&#39184;&#39029;&#65292;&#25903;&#25345;&#20998;&#31867;&#31579;&#36873;&#12289;&#25628;&#32034;&#12289;&#36141;&#29289;&#36710;&#21644;&#27169;&#25311;&#19979;&#21333;&#12290;</p>
+                        <div class="hero-pills">
+                            <span>&#33829;&#19994;&#20013; 10:00 - 22:00</span>
+                            <span>&#21518;&#21416;&#39044;&#35745; 15 &#20998;&#38047;</span>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <p class="hero-feature-label">&#20170;&#26085;&#25307;&#29260;</p>
+                        <h2>{{ featuredItem ? featuredItem.name : '&#21152;&#36733;&#20013;' }}</h2>
+                        <p>{{ featuredItem ? featuredItem.description : '&#27491;&#22312;&#35835;&#21462;&#33756;&#21333;&#25968;&#25454;' }}</p>
+                    </div>
+                </section>
+
+                <section class="category-strip">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">&#20998;&#31867;</p>
+                            <h2>&#24555;&#36895;&#36873;&#25321;</h2>
+                        </div>
+                    </div>
+                    <div class="category-list">
+                        <button
+                            v-for="category in categories"
+                            :key="category.key"
+                            type="button"
+                            class="category-chip"
+                            :class="{ active: category.key === activeCategory }"
+                            @click="activeCategory = category.key"
+                        >
+                            <strong>{{ category.icon }}</strong>
+                            <span>{{ category.label }}</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="offer-section">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">&#31934;&#36873;&#33756;&#21697;</p>
+                            <h2>&#28909;&#38144;&#25512;&#33616;</h2>
+                        </div>
+                        <span class="section-link">{{ visibleMenu.length }} &#36947;&#33756;</span>
+                    </div>
+                    <div v-if="loadError" class="empty-state">
+                        <p>&#33756;&#21333;&#21152;&#36733;&#22833;&#36133;</p>
+                        <span>{{ loadError }}</span>
+                    </div>
+                    <div v-else-if="!visibleMenu.length" class="empty-state">
+                        <p>&#27809;&#26377;&#21305;&#37197;&#30340;&#33756;&#21697;</p>
+                        <span>&#35797;&#35797;&#20854;&#20182;&#20851;&#38190;&#23383;&#25110;&#20999;&#25442;&#20998;&#31867;&#12290;</span>
+                    </div>
+                    <div v-else class="offer-grid">
+                        <article v-for="item in visibleMenu" :key="item.id" class="offer-card">
+                            <div class="offer-icon">{{ item.icon || '&#127869;' }}</div>
+                            <p class="offer-category">{{ item.category }}</p>
+                            <h3 class="offer-name">{{ item.name }}</h3>
+                            <p class="offer-desc">{{ item.description }}</p>
+                            <div class="offer-meta">
+                                <span class="offer-rating">{{ item.rating || '4.8' }} &#9733;</span>
+                                <span class="offer-tag">{{ item.tag }}</span>
+                            </div>
+                            <div class="offer-footer">
+                                <strong class="offer-price">{{ formatPrice(item.price) }}</strong>
+                                <button class="add-btn" type="button" @click="addToCart(item.id)">&#21152;&#20837;</button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="restaurant-section">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">&#29468;&#20320;&#21916;&#27426;</p>
+                            <h2>&#25512;&#33616;&#25645;&#37197;</h2>
+                        </div>
+                        <span class="section-link">&#23454;&#26102;&#26356;&#26032;</span>
+                    </div>
+                    <div class="restaurant-grid">
+                        <article v-for="(restaurant, index) in restaurants" :key="restaurant.name" class="restaurant-card">
+                            <div class="restaurant-cover" :style="{ background: restaurantBackground(index) }"></div>
+                            <div class="restaurant-body">
+                                <h3>{{ restaurant.name }}</h3>
+                                <p class="restaurant-text">{{ restaurant.text }}</p>
+                                <div class="restaurant-meta">
+                                    <span class="restaurant-rating">{{ restaurant.rating }}</span>
+                                    <span class="restaurant-time">{{ restaurant.time }}</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </section>
+
+            <aside class="order-panel">
+                <div class="profile-card">
+                    <div class="profile-head">
+                        <span class="avatar-badge large">&#39184;</span>
+                        <div>
+                            <strong>&#25105;&#30340;&#35746;&#21333;</strong>
+                            <p>&#22530;&#39135; / &#33258;&#21462;</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-card">
+                    <div class="cart-card-head">
+                        <h3>&#24050;&#36873;&#33756;&#21697;</h3>
+                        <button class="ghost-btn" id="clear-cart" type="button" @click="clearCart">&#28165;&#31354;</button>
+                    </div>
+                    <div class="cart-list">
+                        <div v-if="!cartEntries.length" class="empty-state">
+                            <p>&#36141;&#29289;&#36710;&#36824;&#26159;&#31354;&#30340;</p>
+                            <span>&#20174;&#24038;&#20391;&#25361;&#36873;&#20320;&#24819;&#21507;&#30340;&#33756;&#21697;&#21543;&#12290;</span>
+                        </div>
+                        <div v-for="entry in cartEntries" :key="entry.id" class="cart-item">
+                            <div class="cart-item-main">
+                                <div class="cart-item-icon">{{ entry.icon || '&#127869;' }}</div>
+                                <div>
+                                    <h4 class="cart-item-name">{{ entry.name }}</h4>
+                                    <p class="cart-item-price">{{ formatPrice(entry.price) }} x {{ entry.quantity }}</p>
+                                </div>
+                            </div>
+                            <div class="cart-item-actions">
+                                <button class="qty-btn" type="button" @click="updateCartItem(entry.id, -1)">-</button>
+                                <span class="cart-item-qty">{{ entry.quantity }}</span>
+                                <button class="qty-btn" type="button" @click="updateCartItem(entry.id, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-row">
+                        <span>&#33756;&#21697;&#25968;&#37327;</span>
+                        <strong>{{ totalCount }}</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>&#37197;&#36865;&#36153;</span>
+                        <strong>{{ formatPrice(deliveryFee) }}</strong>
+                    </div>
+                    <div class="summary-row total">
+                        <span>&#21512;&#35745;</span>
+                        <strong>{{ formatPrice(cartTotal) }}</strong>
+                    </div>
+                </div>
+
+                <form class="checkout-card" @submit.prevent="submitOrder">
+                    <label>
+                        <span>&#26700;&#21495; / &#21462;&#39184;&#21517;</span>
+                        <input v-model.trim="tableNumber" placeholder="&#20363;&#22914;&#65306;A12 &#25110; &#24352;&#19977;" required type="text">
+                    </label>
+                    <label>
+                        <span>&#22791;&#27880;</span>
+                        <textarea v-model.trim="orderNote" placeholder="&#23569;&#20912;&#12289;&#19981;&#35201;&#39321;&#33756;&#12289;&#23613;&#24555;&#20986;&#39184;"></textarea>
+                    </label>
+                    <button class="checkout-btn" type="submit">&#21435;&#32467;&#31639;</button>
+                </form>
+
+                <div v-if="orderResult" class="order-result">{{ orderResult }}</div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
